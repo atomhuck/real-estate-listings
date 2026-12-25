@@ -1,0 +1,11 @@
+# Explicit delivery overlay only after operator separately approves SMTP delivery and host egress ACL.
+# Docker bridge does not filter destination IP/port; host/provider firewall is required for allowlisting.
+services:
+  web:
+    environment:
+      ESTATE_MAIL_MODE: deliver
+      ESTATE_MAIL_DELIVERY_APPROVED: "${PROD_MAIL_DELIVERY_APPROVED:?Separate delivery approval required}"
+    networks: [data, frontend, smtp_egress]
+networks:
+  smtp_egress:
+    ipam: {config: [{subnet: "${PROD_SMTP_EGRESS_SUBNET:?Dedicated SMTP egress subnet required}"}]}

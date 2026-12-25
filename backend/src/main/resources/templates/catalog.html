@@ -7,11 +7,16 @@
 <link rel="stylesheet" href="/static/vendor/acb7e48f84-bootstrap.min.css">
 
 <link rel="stylesheet" href="/static/vendor/2e8e6c3911-tempusdominus-bootstrap-4.min.css">
-<link href="/static/index.css?v=78fda2bc0eded0" rel="stylesheet"><link href="/static/port.css?v=99aeecbae521c1" rel="stylesheet"><link rel="stylesheet" href="/static/fonts/site-fonts.css?v=2ebd27826a1821"></head><body>
+<link href="/static/index.css?v=78fda2bc0eded0" rel="stylesheet"><link href="/static/port.css?v=99aeecbae521c1" rel="stylesheet"><link rel="stylesheet" href="/static/fonts/site-fonts.css?v=2ebd27826a1821"><link rel="canonical" th:if="${canonicalHref != null}" th:href="${canonicalHref}"><link rel="stylesheet" href="/static/production-branding.css" th:if="${estateBrand != null}"></head><body>
 	<header class="site-header">
 		<div class="header-inner">
 			<a href="/" class="logo-link"><h1 class="logo"><strong>Новостройки Краснодара</strong></h1></a>
-			<ul class="header-contact">
+			<ul class="header-contact" th:classappend="${estateBrand != null ? 'production-contacts' : ''}"><th:block th:if="${estateBrand != null}">
+<li class="public-contact-label"><strong th:text="${estateBrand.contactLabel}"></strong></li>
+<li th:if="${estateBrand.hasPhone}"><a th:href="${estateBrand.phoneHref}" th:text="${estateBrand.publicPhone}"></a></li>
+<li th:if="${estateBrand.hasEmail}"><a th:href="${estateBrand.emailHref}" th:text="${estateBrand.publicEmail}"></a></li>
+<li th:if="${estateBrand.hasWhatsapp}"><a th:href="${estateBrand.whatsappHref}" rel="noopener noreferrer">WhatsApp</a></li>
+</th:block>
 
 			</ul>
 		</div>

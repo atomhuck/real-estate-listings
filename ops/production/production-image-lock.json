@@ -1,0 +1,21 @@
+{
+  "format": 1,
+  "purpose": "explicit local production image set; no deployment authorization",
+  "images": {
+    "web": {
+      "tag": "krasnodar-estate-app:production-profile-media-local",
+      "id": "sha256:ed28c3fe06b6409baab5e9c0609e30b68237d536caf63f849c94c52941eeb7a5",
+      "platform": "linux/amd64"
+    },
+    "db": {
+      "tag": "krasnodar-security-candidate:postgres-17.11-alpine324-20261225",
+      "id": "sha256:0dcc9e43c1297c6a47915bf8f02a17485d7bd5915880d806f366f1c46784212e",
+      "platform": "linux/amd64"
+    },
+    "edge": {
+      "tag": "krasnodar-security-candidate:edge-1.30.9-nginxvendor-20261225",
+      "id": "sha256:5368e8feaed1a8a6fd1f25147c2cad5fa61e6532696463a358bdd49153843810",
+      "platform": "linux/amd64"
+    }
+  }
+}

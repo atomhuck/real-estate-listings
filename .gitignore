@@ -54,3 +54,12 @@ keys/
 *.swp
 *.tgz
 *.sqlite3
+
+# Generated per-host deployment state is never source code.
+runtime.env
+production-config.json
+owner-branding.json
+images.lock.json
+stack.tar
+prod-secrets/
+release-bundle/

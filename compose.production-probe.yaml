@@ -1,0 +1,34 @@
+# Optional operator approval only, not a production app startup override.
+# Use with quarantine deployment, never start a real probe during synthetic QA.
+services:
+  smtp-probe:
+    profiles: [smtp-probe]
+    image: ${PROD_WEB_IMAGE:?Prepared exact web image required}
+    pull_policy: never
+    user: "10001:10001"
+    entrypoint: ["java","-Dloader.main=ru.realestate.ProductionSmtpProbe","-cp","/app/app.jar","org.springframework.boot.loader.launch.PropertiesLauncher"]
+    environment:
+      ESTATE_PRODUCTION_ENABLED: explicit-operator-approved
+      ESTATE_MAIL_MODE: quarantine
+      ESTATE_SMTP_PROBE_ENABLED: "${PROD_SMTP_PROBE_APPROVAL:?Explicit one-synthetic-message operator approval required}"
+      ESTATE_PUBLIC_ORIGIN: "${PROD_PUBLIC_ORIGIN:?Prepared HTTPS origin required}"
+      ESTATE_MAIL_TLS_MODE: "${PROD_SMTP_TLS_MODE:-starttls}"
+      SPRING_MAIL_HOST: "${PROD_SMTP_HOST:?Prepared SMTP host required}"
+      SPRING_MAIL_PORT: "${PROD_SMTP_PORT:?Prepared SMTP port required}"
+    secrets:
+      - {source: smtp_username, target: spring.mail.username}
+      - {source: smtp_password, target: spring.mail.password}
+      - {source: mail_from, target: estate.mail.from}
+      - {source: mail_to, target: estate.mail.to}
+      - {source: mail_test_recipient, target: estate.mail.test-recipient}
+    networks: [smtp_egress]
+    stdin_open: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+secrets:
+  mail_test_recipient: {file: "${PROD_DEPLOY_DIR:?Prepared private deployment directory}/secrets/mail_test_recipient"}
+networks:
+  smtp_egress:
+    ipam: {config: [{subnet: "${PROD_SMTP_EGRESS_SUBNET:?Prepared egress subnet}"}]}

@@ -1,0 +1,8 @@
+# Build only with an explicitly selected, security-qualified Java 21 base.
+ARG RUNTIME_BASE_IMAGE
+FROM ${RUNTIME_BASE_IMAGE}
+RUN mkdir -p /media/images && chown -R 10001:10001 /media
+WORKDIR /app
+COPY target/krasnodar-1.0.0-local.jar app.jar
+USER 10001:10001
+ENTRYPOINT ["java","-XX:MaxRAMPercentage=65","-jar","/app/app.jar"]

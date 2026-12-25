@@ -7,11 +7,16 @@
 <link rel="stylesheet" href="/static/vendor/2e8e6c3911-tempusdominus-bootstrap-4.min.css">
 
 <link rel="stylesheet" href="/static/vendor/acb7e48f84-bootstrap.min.css">
-<link href="/static/form.css?v=5da46bc749efa5" rel="stylesheet"><link href="/static/port.css?v=99aeecbae521c1" rel="stylesheet"><link rel="stylesheet" href="/static/fonts/site-fonts.css?v=2ebd27826a1821"><link rel="stylesheet" href="/static/consultation-picker.css?v=3fed350f0dc067"><link rel="stylesheet" href="/static/owner-ui-20261225.css?v=7fcee763faf476"></head><body>
+<link href="/static/form.css?v=5da46bc749efa5" rel="stylesheet"><link href="/static/port.css?v=99aeecbae521c1" rel="stylesheet"><link rel="stylesheet" href="/static/fonts/site-fonts.css?v=2ebd27826a1821"><link rel="stylesheet" href="/static/consultation-picker.css?v=3fed350f0dc067"><link rel="stylesheet" href="/static/owner-ui-20261225.css?v=7fcee763faf476"><link rel="canonical" th:if="${canonicalHref != null}" th:href="${canonicalHref}"><link rel="stylesheet" href="/static/production-branding.css" th:if="${estateBrand != null}"></head><body>
 	<header>
 	<div class="header m-4 p-4">
 		<div class="logo"><a href="/"><h1 style="width:20vw;height:auto;"><strong>Новостройки Краснодара</strong></h1></a></div>
-		<ul>
+		<ul th:classappend="${estateBrand != null ? 'production-contacts' : ''}"><th:block th:if="${estateBrand != null}">
+<li class="public-contact-label"><strong th:text="${estateBrand.contactLabel}"></strong></li>
+<li th:if="${estateBrand.hasPhone}"><a th:href="${estateBrand.phoneHref}" th:text="${estateBrand.publicPhone}"></a></li>
+<li th:if="${estateBrand.hasEmail}"><a th:href="${estateBrand.emailHref}" th:text="${estateBrand.publicEmail}"></a></li>
+<li th:if="${estateBrand.hasWhatsapp}"><a th:href="${estateBrand.whatsappHref}" rel="noopener noreferrer">WhatsApp</a></li>
+</th:block>
 
 		</ul>
 		<hr>

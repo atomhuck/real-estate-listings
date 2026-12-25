@@ -1,0 +1,70 @@
+# Generated private edge config. Never commit generated token-bearing file.
+pid /tmp/nginx.pid;
+events { worker_connections 512; }
+http {
+ resolver 127.0.0.11 valid=5s;
+ client_body_temp_path /tmp/client_temp;
+ proxy_temp_path /tmp/proxy_temp;
+ fastcgi_temp_path /tmp/fastcgi_temp;
+ uwsgi_temp_path /tmp/uwsgi_temp;
+ scgi_temp_path /tmp/scgi_temp;
+ access_log off;
+ error_log /dev/stderr warn;
+ server_tokens off;
+ client_max_body_size 12m;
+ map $http_host $valid_http_host {
+  default 0;
+  @HTTP_HOSTNAME@ 1;
+  @HTTP_AUTHORITY@ 1;
+ }
+ map $http_host $valid_https_host {
+  default 0;
+  @HTTPS_HOSTNAME@ 1;
+  @HTTPS_ACCEPT_AUTHORITY@ 1;
+ }
+ server {
+  listen 8080 default_server;
+  server_name @PUBLIC_HOST@;
+  if ($host != @PUBLIC_HOST@) { return 400; }
+  if ($valid_http_host = 0) { return 400; }
+  return 308 @PUBLIC_ORIGIN@$request_uri;
+ }
+ server {
+  listen 8443 ssl default_server;
+  server_name @PUBLIC_HOST@;
+  ssl_certificate /run/secrets/tls_cert;
+  ssl_certificate_key /run/secrets/tls_key;
+  ssl_protocols TLSv1.2 TLSv1.3;
+  ssl_ciphers ECDHE-ECDSA-AES128-GCM-SHA256:ECDHE-RSA-AES128-GCM-SHA256:ECDHE-ECDSA-AES256-GCM-SHA384:ECDHE-RSA-AES256-GCM-SHA384:ECDHE-ECDSA-CHACHA20-POLY1305:ECDHE-RSA-CHACHA20-POLY1305;
+  ssl_session_cache shared:TLS:10m;
+  ssl_session_timeout 10m;
+  ssl_session_tickets off;
+  add_header Strict-Transport-Security "max-age=31536000" always;
+  add_header_inherit merge;
+  if ($host != @PUBLIC_HOST@) {return 400;}
+  if ($valid_https_host = 0) {return 400;}
+  location = /actuator { return 404; }
+  location ^~ /actuator/ { return 404; }
+  include /etc/nginx/production-map.conf;
+  location / {
+   set $web_upstream web:8080;
+   proxy_pass http://$web_upstream;
+   proxy_http_version 1.1;
+   proxy_set_header Connection "";
+   proxy_set_header Host @HTTPS_AUTHORITY@;
+   proxy_set_header Forwarded "";
+   proxy_set_header X-Forwarded-For "";
+   proxy_set_header X-Real-IP "";
+   proxy_set_header X-Forwarded-Host @HTTPS_AUTHORITY@;
+   proxy_set_header X-Forwarded-Port @HTTPS_CANONICAL_PORT@;
+   proxy_set_header X-Forwarded-Proto https;
+   proxy_set_header X-Estate-Edge-Token @EDGE_TOKEN@;
+   proxy_set_header X-Estate-Client-IP $remote_addr;
+   # Defense-in-depth: only rewrite exact fixed canonical upstream HTTP authority.
+   proxy_redirect http://@HTTPS_AUTHORITY@/ @PUBLIC_ORIGIN@/;
+   proxy_hide_header X-Powered-By;
+   proxy_connect_timeout 5s;
+   proxy_read_timeout 30s;
+  }
+ }
+}
