@@ -1,0 +1,118 @@
+<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Каталог новостроек</title><meta name="description" content="Новостройки Краснодара: жилые комплексы, цены и планировки"><link rel="stylesheet" href="/static/vendor/805bc99429-bootstrap.min.css">
+
+
+
+<link rel="stylesheet" href="/static/vendor/6acc7c1ab6-font-awesome.min.css">
+
+<link rel="stylesheet" href="/static/vendor/acb7e48f84-bootstrap.min.css">
+
+<link rel="stylesheet" href="/static/vendor/2e8e6c3911-tempusdominus-bootstrap-4.min.css">
+<link href="/static/index.css?v=78fda2bc0eded0" rel="stylesheet"><link href="/static/port.css?v=99aeecbae521c1" rel="stylesheet"><link rel="stylesheet" href="/static/fonts/site-fonts.css?v=2ebd27826a1821"></head><body>
+	<header class="site-header">
+		<div class="header-inner">
+			<a href="/" class="logo-link"><h1 class="logo"><strong>Новостройки Краснодара</strong></h1></a>
+			<ul class="header-contact">
+
+			</ul>
+		</div>
+	</header>
+
+	<div class="page-container">
+		<div class="notice-band">
+			<i class="fa fa-info-circle"></i>
+			<p>Если у Вас возникли вопросы, оставьте заявку и Вам позвонит наш специалист. Оставить заявку можно <a href="/form/">тут.</a></p>
+		</div>
+
+		<form id="filter-form" action="/" method="get" novalidate>
+			<div class="catalog-filter">
+				<div class="search-card">
+					<p class="budget-eyebrow">Поиск</p>
+					<h3>Найти жилой комплекс</h3>
+					<div class="search-field">
+						<i class="fa fa-search"></i>
+						<input class="form-control" name="name_text" aria-label="Название ЖК" placeholder="Название ЖК" autocomplete="off" th:value="${name}">
+						<div class="search-suggestions" aria-label="Подсказки поиска">
+							
+								<button th:each="n : ${names}" th:text="${n}" class="search-suggestion" type="button" th:data-building-name="${n}"></button>
+							
+						</div>
+						<button class="search-clear" type="button" aria-label="Очистить поиск"><i class="fa fa-times"></i></button>
+					</div>
+				</div>
+
+				<div class="budget-card">
+					<p class="budget-eyebrow">Фильтр</p>
+					<h3>Ваш бюджет</h3>
+					<div class="budget-fields">
+						<div class="input-group mb-0">
+						    <span class="input-group-text">₽</span>
+						    <input class="form-control" id="form_rub" name="price__gt" aria-label="От" placeholder="От" inputmode="numeric" th:value="${gt}">
+						</div>
+
+						<div class="input-group mb-0">
+						    <input class="form-control" name="price__lt" aria-label="До" placeholder="До" inputmode="numeric" th:value="${lt}">
+						    <span class="input-group-text">₽</span>
+						</div>
+
+						<div class="price-range" data-min="0" th:data-max="${maxPrice}">
+							<div class="price-range-track">
+								<span class="price-range-fill"></span>
+								<input id="price-range-min" type="range" min="0" th:max="${maxPrice}" step="100000" value="0" aria-label="Минимальная цена">
+								<input id="price-range-max" type="range" min="0" th:max="${maxPrice}" step="100000" th:value="${maxPrice}" aria-label="Максимальная цена">
+							</div>
+							<div class="price-range-labels">
+								<span>от 0 ₽</span>
+								<span>до <span th:text="${#numbers.formatInteger(maxPrice,1,'WHITESPACE')}"></span> ₽</span>
+							</div>
+						</div>
+
+						<button class="btn btn-dark btn-submit" type="submit" value="submit">Показать</button>
+						<a class="btn btn-reset" href="/"><i class="fa fa-undo"></i> Сбросить фильтры</a>
+					</div>
+				</div>
+			</div>
+		</form>
+
+		<div class="section-heading">
+			<h2>Новостройки</h2>
+			<span class="rule"></span>
+		</div>
+
+		<p th:if="${rows.empty}">Ничего не найдено</p><div class="row properties-row" th:each="chunk : ${cardRows}">
+		
+			<div class="col m-2 p-2 property-col" th:each="b : ${chunk}">
+				<div class="property-card">
+					<a th:href="@{'/'+${b.id}+'/'}">
+          <div class="property-frame"><img th:src="@{'/media/'+${b.img}}" th:title="${b.name_text}" alt="Фотография ЖК"></div>
+					</a>
+					<div class="property-body">
+						<h3 class="property-title"><th:block th:text="${b.name_text}"></th:block></h3>
+						<ul class="property-meta">
+							<li><span class="price-tag">От <th:block th:text="${#numbers.formatInteger(b.price,1,'WHITESPACE')}"></th:block> р.</span></li>
+
+						</ul>
+					</div>
+				</div>
+			</div>
+			
+		
+	</div>
+	</div>
+
+    <nav class="text-center mb-4" aria-label="Страницы"><ul class="pagination pagination-sm justify-content-center"><li class="page-item" th:each="e : ${links}" th:classappend="${e.key==page ? 'active' : ''}"><a class="page-link" th:href="${e.value}" th:text="${e.key}"></a></li></ul></nav>
+
+
+
+	<footer class="footer">
+	  <div class="container">
+	    <p class="footer-text">Новостройки Краснодара</p>
+	  </div>
+	</footer>
+	
+	
+
+	
+
+
+<script defer src="/static/catalog-ui.js?v=65ad8afcedeba4"></script></body>
+</html>

@@ -1,0 +1,3 @@
+services:
+  migrate:
+    image: krasnodar-spring-web:local

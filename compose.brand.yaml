@@ -1,0 +1,18 @@
+services:
+  web:
+    environment: {SPRING_THYMELEAF_PREFIX: "file:/brand/templates/"}
+    volumes:
+      - type: bind
+        source: ${BRAND_OVERLAY:?Private local overlay required}/templates
+        target: /brand/templates
+        read_only: true
+  edge:
+    volumes:
+      - type: bind
+        source: ${BRAND_OVERLAY:?Private local overlay required}/proxy.conf
+        target: /etc/nginx/nginx.conf
+        read_only: true
+      - type: bind
+        source: ${BRAND_OVERLAY:?Private local overlay required}/public
+        target: /brand-public
+        read_only: true

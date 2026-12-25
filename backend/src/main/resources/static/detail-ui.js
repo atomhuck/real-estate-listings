@@ -1,0 +1,12 @@
+(()=>{'use strict';
+document.addEventListener('click',event=>{const btn=event.target.closest('[data-toggle="collapse"]');if(!btn)return;const ref=btn.getAttribute('data-target');if(!ref||ref[0]!=='#')return;const el=document.getElementById(ref.slice(1));if(!el)return;const open=!el.classList.contains('show');el.classList.toggle('show',open);el.hidden=!open;btn.setAttribute('aria-expanded',String(open));});
+const box=document.getElementById('carouselExampleIndicators');if(!box)return;const slides=[...box.querySelectorAll('.carousel-item')],dots=[...box.querySelectorAll('.estate-dot')];if(slides.length<2)return;let at=0,stopped=matchMedia('(prefers-reduced-motion: reduce)').matches,timer=0,hover=false,focus=false;
+function show(i){at=(i+slides.length)%slides.length;slides.forEach((s,k)=>{s.classList.toggle('active',k===at);s.setAttribute('aria-hidden',String(k!==at));});dots.forEach((d,k)=>{d.parentElement.classList.toggle('active',k===at);d.setAttribute('aria-current',String(k===at));});}
+function clock(){clearInterval(timer);if(!stopped&&!hover&&!focus&&!document.hidden)timer=setInterval(()=>show(at+1),5000);}
+function choose(i){show(i);clock();}
+box.querySelector('#photo-prev')?.addEventListener('click',()=>choose(at-1));box.querySelector('#photo-next')?.addEventListener('click',()=>choose(at+1));dots.forEach((d,i)=>d.addEventListener('click',()=>choose(i)));
+box.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();choose(at+(e.key==='ArrowRight'?1:-1));}});
+box.addEventListener('mouseenter',()=>{hover=true;clock()});box.addEventListener('mouseleave',()=>{hover=false;clock()});box.addEventListener('focusin',()=>{focus=true;clock()});box.addEventListener('focusout',e=>{focus=box.contains(e.relatedTarget);clock()});document.addEventListener('visibilitychange',clock);
+let touch=null;box.addEventListener('touchstart',e=>{const t=e.changedTouches[0];touch=[t.clientX,t.clientY]},{passive:true});box.addEventListener('touchend',e=>{if(!touch)return;const t=e.changedTouches[0],dx=t.clientX-touch[0],dy=t.clientY-touch[1];touch=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)*1.5)choose(at+(dx<0?1:-1));},{passive:true});
+box.querySelector('.estate-pause')?.addEventListener('click',e=>{stopped=!stopped;e.currentTarget.textContent=stopped?'Возобновить смену фотографий':'Остановить смену фотографий';clock();});clock();
+})();

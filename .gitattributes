@@ -1,0 +1,25 @@
+* text=auto
+*.sh text eol=lf
+mvnw text eol=lf
+*.py text eol=lf
+*.java text eol=lf
+*.sql text eol=lf
+*.ps1 text eol=lf
+*.cmd text eol=crlf
+*.woff* binary
+*.ttf binary
+*.otf binary
+*.eot binary
+*.png binary
+
+backend/src/main/resources/static/fonts/** -whitespace
+backend/src/main/resources/static/vendor/** -whitespace
+
+# Imported page sources preserve baseline whitespace and matching asset fingerprints.
+backend/src/main/resources/static/detail.css -whitespace
+backend/src/main/resources/static/form.css -whitespace
+backend/src/main/resources/static/index.css -whitespace
+backend/src/main/resources/templates/catalog.html -whitespace
+backend/src/main/resources/templates/detail.html -whitespace
+backend/src/main/resources/templates/form.html -whitespace
+backend/src/main/resources/templates/lead-fields.html -whitespace

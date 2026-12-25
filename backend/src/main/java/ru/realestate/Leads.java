@@ -1,0 +1,12 @@
+package ru.realestate;
+import java.time.*;import java.util.*;import java.io.Serializable;import jakarta.servlet.http.*;import org.springframework.stereotype.Controller;import org.springframework.ui.Model;import org.springframework.web.bind.annotation.*;import org.springframework.web.servlet.mvc.support.RedirectAttributes;import org.springframework.web.server.ResponseStatusException;import org.springframework.http.HttpStatus;
+@Controller public class Leads {
+ final Catalog cat;final LeadStore store;Leads(Catalog c,LeadStore s){cat=c;store=s;}
+ record Intent(String route,Instant at) implements Serializable {}
+ @SuppressWarnings("unchecked") static Map<String,Intent> all(HttpSession s){var v=(Map<String,Intent>)s.getAttribute("intents");if(v==null){v=new LinkedHashMap<>();s.setAttribute("intents",v);}return v;}
+ static String newKey(HttpSession session,String route){synchronized(session){var keys=all(session);keys.values().removeIf(t->t.at().isBefore(Instant.now().minusSeconds(1800)));while(keys.size()>=32)keys.remove(keys.keySet().iterator().next());String key=UUID.randomUUID().toString();keys.put(key,new Intent(route,Instant.now()));return key;}}
+ static String route(Long id){return id==null?"/form/":"/"+id+"/";}
+ String render(Long id,Model m,Map<String,String> f,Map<String,String> err,String key){if(id!=null)cat.details(id,m);var shown=new HashMap<>(f);shown.put("time_of_calling",LeadRules.nativeDate(f.get("time_of_calling")));m.addAttribute("values",shown);m.addAttribute("errors",err);m.addAttribute("intent",key);m.addAttribute("action",route(id));return id==null?"form":"detail";}
+ @GetMapping({"/form/","/{id:[0-9]+}/"}) String get(@PathVariable(required=false) Long id,Model m,HttpSession s){return render(id,m,Map.of(),Map.of(),newKey(s,route(id)));}
+ @PostMapping({"/form/","/{id:[0-9]+}/"}) String post(@PathVariable(required=false) Long id,@RequestParam Map<String,String> f,Model m,HttpServletRequest req,RedirectAttributes flash){if(id!=null)cat.details(id,m);var e=LeadRules.errors(f);var s=req.getSession(false);String k=LeadRules.val(f,"intent");boolean valid=false;if(s!=null)synchronized(s){var t=all(s).get(k);valid=t!=null&&route(id).equals(t.route())&&t.at().isAfter(Instant.now().minusSeconds(1800));}if(!valid){e.put("intent","Срок формы истёк. Проверьте данные и отправьте ещё раз.");k=newKey(req.getSession(),route(id));}if(!e.isEmpty())return render(id,m,f,e,k);store.save(f,id,req.getRemoteAddr(),s.getId());flash.addFlashAttribute("notice","Форма была отправлена!");return "redirect:"+route(id);}
+}

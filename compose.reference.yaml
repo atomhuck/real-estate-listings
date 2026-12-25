@@ -1,0 +1,35 @@
+name: krasnodar-reference-parity-20261225
+services:
+  reference-db:
+    image: mysql:8.4
+    environment: {MYSQL_DATABASE: estate_reference, MYSQL_USER: fixture, MYSQL_PASSWORD_FILE: /run/secrets/refapp, MYSQL_ROOT_PASSWORD_FILE: /run/secrets/refroot, MYSQL_ROOT_HOST: localhost}
+    volumes: [mysqlref:/var/lib/mysql]
+    networks: [offline]
+    secrets: [refapp, refroot]
+    healthcheck: {test: ["CMD","mysqladmin","ping","-h","127.0.0.1","--silent"], interval: 3s, timeout: 3s, retries: 60}
+  reference:
+    build: {context: ., dockerfile: tests/legacy/Dockerfile}
+    image: krasnodar-legacy-lab:20261225
+    depends_on: {reference-db: {condition: service_healthy}}
+    environment: {REFERENCE_MYSQL: synthetic-only}
+    secrets: [refapp]
+    entrypoint: [gunicorn, --bind, '0.0.0.0:8080', --workers, '1', --threads, '10', --error-logfile, '-', 'reference_app:app']
+    networks: [offline]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  edge:
+    image: nginxinc/nginx-unprivileged:1.28-alpine
+    depends_on: [reference]
+    volumes: [./ops/edge/reference.conf:/etc/nginx/nginx.conf:ro]
+    networks: [offline,ingress]
+    ports: ["127.0.0.1:18441:8080"]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+networks: {offline: {internal: true},ingress: {}}
+
+volumes: {mysqlref: {}}
+secrets: {refroot: {file: .local-secrets/refroot},refapp: {file: .local-secrets/refapp}}

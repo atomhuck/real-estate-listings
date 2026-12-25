@@ -1,0 +1,109 @@
+h1{
+	color: black;
+	}
+hr {
+    display: block;
+    margin-top: 0.5em;
+    margin-bottom: 0.5em;
+    margin-left: auto;
+    margin-right: auto;
+    border-style: inset;
+    border-width: 0.5px;
+}
+.wrapper {
+	max-width: 65rem;
+	width: 100%;
+	margin: 2rem auto;
+	padding: 5rem;
+	text-align: center;
+	background: #fff;
+	border: 0.5rem solid #34495e;
+}
+.batn {
+	font-size: 2em;
+	background: #0D6EFD;
+	color: #fff;
+	border: 0.25rem solid #0D6EFD;
+	padding: 0.85em 0.75em;
+	position: relative;
+	z-index: 1;
+	overflow: hidden;
+}
+button[class^="grow"]::after {
+	  transition: all 0.3s ease;
+	}
+button[class^="grow"]:hover::after {
+	transition: all 0.3s ease-out;
+	}
+.batn:hover {
+	color: #3498db;
+}
+.batn::after {
+	content: "";
+	background: #ecf0f1;
+	position: absolute;
+	z-index: -1;
+	padding: 0.85em 0.75em;
+	display: block;
+}
+.batn::after {
+	left: -20%;
+	right: -20%;
+	top: 0;
+	bottom: 0;
+	transform: skewX(-45deg) scale(0, 1);
+}
+.batn:hover::after {
+	transform: skewX(-45deg) scale(1, 1);
+}
+.blink_me {
+	animation: blinker 1.3s linear infinite;
+}
+@keyframes blinker {
+  50% {
+	opacity: 0.80;
+}
+}
+
+@media screen and (max-width: 650px) {
+	.carousel {
+	    width: 100vw; /* Ширина карусели на мобильных устройствах */
+	  }
+@media screen and (max-height: 650px) {
+	.carousel {
+	    width: 100vw; /* Ширина карусели на мобильных устройствах */
+	  }
+
+
+
+footer {
+	opacity: 1;
+	padding: 20px;
+	text-align: center;
+	transition: opacity 0.3s ease;
+	animation: colorAnimation 5s ease infinite;
+}
+
+
+@keyframes colorAnimation {
+	0% {
+		background-color: #516BF0;
+	}
+	25% {
+		background-color: #4141FF;
+	}
+	50% {
+		background-color: #5F5FFF;
+	}
+	75% {
+		background-color: #4864F0;
+	}
+	100% {
+		background-color: #516BF0;
+}
+}
+.footer-text{
+	color: white;
+	font-size: 30px;
+	font-weight: bold;
+}

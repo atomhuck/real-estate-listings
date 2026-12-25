@@ -1,0 +1,100 @@
+<!doctype html><html lang="ru" xmlns:th="http://www.thymeleaf.org"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Каталог новостроек</title><meta name="description" content="Новостройки Краснодара: жилые комплексы, цены и планировки"><link rel="stylesheet" href="/static/vendor/805bc99429-bootstrap.min.css">
+
+
+
+<link rel="stylesheet" href="/static/vendor/6acc7c1ab6-font-awesome.min.css">
+
+<link rel="stylesheet" href="/static/vendor/2e8e6c3911-tempusdominus-bootstrap-4.min.css">
+
+<link rel="stylesheet" href="/static/vendor/acb7e48f84-bootstrap.min.css">
+<link href="/static/detail.css?v=9446aac70b76a7" rel="stylesheet"><link href="/static/port.css?v=99aeecbae521c1" rel="stylesheet"><link rel="stylesheet" href="/static/fonts/site-fonts.css?v=2ebd27826a1821"><link rel="stylesheet" href="/static/consultation-picker.css?v=3fed350f0dc067"><link rel="stylesheet" href="/static/owner-ui-20261225.css?v=7fcee763faf476"></head><body>
+<header>
+<div class="header">
+	<div class="logo"><a href="/"><h1 style="width:20vw;height:auto;"><strong>Новостройки Краснодара</strong></h1></a></button></div>
+	<ul>
+
+	</ul>
+	<br>
+</div>
+</header>
+<div class="all m-4 p-4">
+	<div class="main">
+		<hr>
+		
+		<p class="page-eyebrow">Жилой комплекс</p>
+		<h2>Вы на странице ЖК "<th:block th:text="${b.name_text}"></th:block>"</h2>
+		<div class="d-block w-100">
+<div id="carouselExampleIndicators" class="carousel slide carousel-frame" tabindex="0" role="region" aria-label="Галерея фотографий ЖК">
+<ol class="carousel-indicators" th:if="${building_image.size()>1}">
+<li th:each="i,stat:${building_image}" th:classappend="${stat.first?'active':''}"><button type="button" class="estate-dot" th:data-index="${stat.index}" th:attr="aria-label=|Фото ${stat.count}|,aria-current=${stat.first?'true':'false'}"></button></li></ol>
+<div class="carousel-inner">
+<div class="carousel-item active" th:if="${building_image.empty}"><img class="d-block w-100 hero estate-hero" th:src="@{'/media/'+${b.img}}" th:alt="${b.name_text}"></div>
+<div class="carousel-item" th:each="i,stat:${building_image}" th:classappend="${stat.first?'active':''}" th:attr="aria-hidden=${stat.first?'false':'true'}"><img class="d-block w-100" th:src="@{'/media/'+${i.images}}" th:alt="|Фото ${stat.count}: ${b.name_text}|" loading="lazy"></div>
+</div>
+<button th:if="${building_image.size()>1}" id="photo-prev" class="carousel-control-prev estate-carousel-control" type="button" aria-label="Предыдущее фото"><span class="carousel-control-prev-icon" aria-hidden="true"></span></button>
+<button th:if="${building_image.size()>1}" id="photo-next" class="carousel-control-next estate-carousel-control" type="button" aria-label="Следующее фото"><span class="carousel-control-next-icon" aria-hidden="true"></span></button>
+<button th:if="${building_image.size()>1}" type="button" class="sr-only sr-only-focusable estate-pause">Остановить смену фотографий</button>
+</div></div><br>
+<th:block th:each="d : ${building_description}">
+			<ul>
+				<li>От <strong><th:block th:text="${#numbers.formatInteger(b.price,1,'WHITESPACE')}"></th:block> ₽</strong></li>
+				<li>Этажей: <strong><th:block th:text="${d.floors}"></th:block></strong></li>
+				<li>Материал: <strong><th:block th:text="${d.type_of_house_text}"></th:block></strong></li>
+
+			</ul>
+			<div class="estate-accordion estate-bootstrap-fold" th:id="|accordion-${d.id}|">
+			    <div class="card">
+			        <div class="card-header" th:id="|heading-${d.id}|">
+			        <h5 class="mb-0">
+			            <button type="button" class="btn btn-link estate-description-toggle" data-toggle="collapse" th:data-target="|#collapse-${d.id}|" aria-expanded="false" th:aria-controls="|collapse-${d.id}|">
+			                Описание "<th:block th:text="${b.name_text}"></th:block>"
+			            </button>
+			        </h5>
+			        </div>
+
+			    <div th:id="|collapse-${d.id}|" class="collapse" th:aria-labelledby="|heading-${d.id}|" th:data-parent="|#accordion-${d.id}|">
+			      <div class="card-body">
+			         <th:block th:text="${d.description}"></th:block>
+			      </div>
+			    </div>
+			  </div>
+			</div>
+			</th:block>
+		<br>
+
+			<th:block th:each="l,stat : ${layout}">
+			  <button class="btn btn-primary p-2 m-1 estate-plan-toggle" type="button" data-toggle="collapse" th:data-target="|#collapseExample${stat.count}|" aria-expanded="false" th:aria-controls="|collapseExample${stat.count}|">
+				    <span th:text="${l.rooms==0?'Студия':(l.rooms==1?'1-комнатная квартира':l.rooms+'-х комнатная квартира')}"></span>
+			  </button>
+			</th:block>
+		<th:block th:each="l,stat : ${layout}">
+			<div class="collapse" th:id="|collapseExample${stat.count}|">
+			  <div class="card card-body">
+				  <h3><span th:text="${l.rooms==0?'Студия':(l.rooms==1?'1-комнатная квартира':l.rooms+'-х комнатная квартира')}"></span></h3>
+				  <h4>Цена от <th:block th:text="${l.price}"></th:block> ₽</h4>
+				  <h4>Площадь от <th:block th:text="${l.total_area}"></th:block> м²</h4>
+			  </div>
+			</div>
+
+		</th:block>
+		<hr>
+		<div class="blink_me"><a href="#forma" class="grow_skew_forward batn form-anchor">Оставить заявку &rarr;</a></div>
+	</div>
+</div>
+	<div class="map-frame"><div class="map-inner"><div id="map" class="m-0 p-0">Карта отключена в локальном режиме. <span th:text="${b.address_text}"></span></div></div></div>
+	<section th:replace="~{lead-fields :: fields}"></section><br>
+
+	
+
+	
+	
+
+	<footer class="footer">
+	  <div class="container">
+	    <p class="footer-text">Новостройки Краснодара</p>
+	  </div>
+	</footer>
+	
+
+<script defer src="/static/detail-ui.js?v=68dc263e9f30e2"></script></body>
+</html>

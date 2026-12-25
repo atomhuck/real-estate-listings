@@ -1,0 +1,8 @@
+package ru.realestate;
+import org.junit.jupiter.api.*;import static org.junit.jupiter.api.Assertions.*;import static org.mockito.Mockito.*;import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;import org.springframework.mock.web.MockHttpSession;import org.springframework.test.web.servlet.*;import org.springframework.test.web.servlet.setup.MockMvcBuilders;import java.util.*;
+class MvcContractTest{
+ MockMvc mvc;LeadStore store;@BeforeEach void setup(){store=mock(LeadStore.class);mvc=MockMvcBuilders.standaloneSetup(new Leads(mock(Catalog.class),store)).build();}
+ @Test void pathsShareValidation()throws Exception{for(String path:List.of("/form/","/1/")){var ses=new MockHttpSession();var r=mvc.perform(get(path).session(ses)).andExpect(status().isOk()).andReturn();String intent=(String)r.getModelAndView().getModel().get("intent");var result=mvc.perform(post(path).session(ses).param("intent",intent)).andExpect(status().isOk()).andReturn();var e=(Map<?,?>)result.getModelAndView().getModel().get("errors");assertTrue(e.containsKey("consent"));verifyNoInteractions(store);}}
+ @Test void unknownIntentNeverReachesStore()throws Exception{mvc.perform(post("/form/").param("intent",UUID.randomUUID().toString())).andExpect(model().attributeExists("errors"));verifyNoInteractions(store);}
+ @Test void getIssuesDistinctIntentions()throws Exception{var s=new MockHttpSession();Object a=mvc.perform(get("/form/").session(s)).andReturn().getModelAndView().getModel().get("intent");Object b=mvc.perform(get("/form/").session(s)).andReturn().getModelAndView().getModel().get("intent");assertNotEquals(a,b);}
+}

@@ -1,0 +1,2 @@
+/* Synthetic contract double only. Does not contact a map provider. */
+window.ymaps={ready:f=>queueMicrotask(f),Map:class{constructor(id,o){const el=document.getElementById(id);el.textContent='Тестовая карта, без внешнего API';el.dataset.fixtureCenter=o.center.join(',');this.geoObjects={add:p=>{el.dataset.fixtureMarker=p.coords.join(',');}};}},Placemark:class{constructor(p){this.coords=p;}},geocode(q,o){document.body.dataset.usedGeocoder='yes';return Promise.resolve({geoObjects:{get:i=>i===0?{geometry:{getCoordinates:()=>[45.02,39.01]}}:undefined}});}};

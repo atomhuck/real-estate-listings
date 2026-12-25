@@ -1,0 +1,1 @@
+const assist=document.getElementById('date-assist'),field=document.getElementById('id_time_of_calling');assist?.addEventListener('input',()=>{if(!assist.value)return;const [d,t]=assist.value.split('T');const [y,m,day]=d.split('-');field.value=day+'/'+m+'/'+y+' '+t;});

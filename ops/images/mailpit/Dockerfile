@@ -1,0 +1,2 @@
+FROM axllent/mailpit@sha256:6abc8e633df15eaf785cfcf38bae48e66f64beecdc03121e249d0f9ec15f0707
+RUN set -eux; apk update; apk upgrade --simulate; apk upgrade --no-cache; rm -f /var/cache/apk/APKINDEX*.tar.gz; /mailpit --help >/dev/null

@@ -1,0 +1,29 @@
+services:
+  restore-before:
+    profiles: [restore]
+    image: krasnodar-spring-postgres:local
+    environment: {POSTGRES_DB: estate, POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=en-US --locale=en_US.utf8", POSTGRES_PASSWORD_FILE: /run/secrets/root}
+    volumes: [restore-before:/var/lib/postgresql/data, ./ops/db:/docker-entrypoint-initdb.d:ro]
+    networks: [isolated]
+    secrets: [root, migrator, app]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d estate"], interval: 2s, timeout: 3s, retries: 60}
+  restore-after:
+    profiles: [restore]
+    image: krasnodar-spring-postgres:local
+    environment: {POSTGRES_DB: estate, POSTGRES_INITDB_ARGS: "--locale-provider=icu --icu-locale=en-US --locale=en_US.utf8", POSTGRES_PASSWORD_FILE: /run/secrets/root}
+    volumes: [restore-after:/var/lib/postgresql/data, ./ops/db:/docker-entrypoint-initdb.d:ro]
+    networks: [isolated]
+    secrets: [root, migrator, app]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -h 127.0.0.1 -U postgres -d estate"], interval: 2s, timeout: 3s, retries: 60}
+  faultmail:
+    image: python:3.12-alpine
+    profiles: [fault]
+    entrypoint: [python,-I,/lab/fault_smtp.py]
+    networks: [isolated]
+    volumes: [./tests/e2e/fault_smtp.py:/lab/fault_smtp.py:ro]
+    tmpfs: [/tmp]
+    read_only: true
+    user: "65534:65534"
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+volumes: {restore-before: {}, restore-after: {}}

@@ -1,0 +1,8 @@
+label:focus-within,a:focus-visible,button:focus-visible{outline:2px solid #185bb1}
+#forma{scroll-margin-block-start:5rem}.form-anchor{display:inline-block;text-decoration:none}.form-anchor:focus-visible{outline:3px solid #185bb1;outline-offset:3px}
+
+.estate-carousel-control{background:transparent!important;border:0!important;padding:0!important;cursor:pointer}
+.carousel-indicators li{position:relative}.estate-dot{position:absolute;inset:0;width:100%;height:100%;border:0;background:transparent;padding:0;margin:0}
+.estate-pause:focus{position:absolute;top:.5rem;left:1rem;z-index:5}
+.estate-builder{font-size:.875rem;opacity:.85}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}.carousel-item{transition:none!important}}

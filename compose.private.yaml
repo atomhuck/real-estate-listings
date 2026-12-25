@@ -1,0 +1,51 @@
+services:
+  db:
+    image: postgres:17.11-bookworm
+    environment: {POSTGRES_DB: estate, POSTGRES_PASSWORD_FILE: /run/secrets/root}
+    volumes: [pg:/var/lib/postgresql/data, ./ops/db:/docker-entrypoint-initdb.d:ro]
+    secrets: [root, migrator, app]
+    networks: [private]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U postgres -d estate"], interval: 3s, timeout: 3s, retries: 60}
+  recovery:
+    profiles: [restore]
+    image: postgres:17.11-bookworm
+    environment: {POSTGRES_DB: estate, POSTGRES_PASSWORD_FILE: /run/secrets/root}
+    volumes: [pg_recovery:/var/lib/postgresql/data, ./ops/db:/docker-entrypoint-initdb.d:ro]
+    secrets: [root, migrator, app]
+    networks: [private]
+    healthcheck: {test: ["CMD-SHELL","pg_isready -U postgres -d estate"], interval: 3s, timeout: 3s, retries: 60}
+  srcmysql:
+    image: mysql:8.4
+    environment: {MYSQL_DATABASE: estate_fixture, MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysqlroot, MYSQL_ROOT_HOST: localhost}
+    volumes: [mysql:/var/lib/mysql, ./ops/mysql:/docker-entrypoint-initdb.d:ro]
+    secrets: [mysqlroot, reader]
+    networks: [private]
+    healthcheck: {test: ["CMD","mysqladmin","ping","-h","localhost","--silent"], interval: 4s, timeout: 4s, retries: 60}
+  migrate:
+    image: krasnodar-spring-web:local
+    environment: {MIGRATE_ONLY: "1"}
+    networks: [private]
+    secrets: [migrator]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    depends_on: {db: {condition: service_healthy}}
+  loader:
+    build: ./tools/import
+    image: krasnodar-etl-local:1
+    networks: [private]
+    secrets: [migrator, reader, snapshot]
+    read_only: true
+    cap_drop: [ALL]
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+    depends_on: {srcmysql: {condition: service_healthy},migrate: {condition: service_completed_successfully}}
+secrets:
+  root: {file: "${PRIVATE_SECRETS:?required}/root"}
+  migrator: {file: "${PRIVATE_SECRETS:?required}/migrator"}
+  app: {file: "${PRIVATE_SECRETS:?required}/app"}
+  reader: {file: "${PRIVATE_SECRETS:?required}/reader"}
+  mysqlroot: {file: "${PRIVATE_SECRETS:?required}/mysqlroot"}
+  snapshot: {file: "${PRIVATE_SECRETS:?required}/snapshot"}
+networks: {private: {internal: true}}
+volumes: {pg: {}, mysql: {}, pg_recovery: {}}

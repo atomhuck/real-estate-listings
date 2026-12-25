@@ -1,0 +1,4 @@
+**
+!target/
+!target/krasnodar-1.0.0-local.jar
+!Dockerfile

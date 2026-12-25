@@ -1,0 +1,2 @@
+FROM postgres@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24
+RUN set -eux; apk update; apk upgrade --simulate; apk upgrade --no-cache; rm -f /var/cache/apk/APKINDEX*.tar.gz; postgres --version | grep '17.11'; id postgres

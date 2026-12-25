@@ -1,0 +1,2 @@
+create table staff_office_grant(staff_id bigint not null references staff on delete cascade, capability text not null check(capability in ('CAT_VIEW','CAT_ADD','CAT_CHANGE','CAT_DELETE','LEAD_VIEW','LEAD_ADD','LEAD_CHANGE','LEAD_RETRY')),primary key(staff_id,capability));
+create table group_office_grant(group_id bigint not null references staff_group on delete cascade, capability text not null check(capability in ('CAT_VIEW','CAT_ADD','CAT_CHANGE','CAT_DELETE','LEAD_VIEW','LEAD_ADD','LEAD_CHANGE','LEAD_RETRY')),primary key(group_id,capability));

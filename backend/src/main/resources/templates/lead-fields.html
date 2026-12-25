@@ -1,0 +1,64 @@
+<html xmlns:th="http://www.thymeleaf.org"><body><section th:fragment="fields"><p th:if="${notice}" role="status" th:text="${notice}"></p><form id="forma" tabindex="-1" method="post" th:action="${action}" class="needs-validation"><input type="hidden" name="intent" th:value="${intent}"><div role="alert" th:if="${!errors.empty}"><p>Проверьте корректность данных!</p><ul><li th:each="e : ${errors}" th:text="${e.value}"></li></ul></div>
+			<h3>Оставьте свой номер и Вас проконсультирует наш специалист!</h3><hr>
+				<div class="form-row">
+					<div class="col-md-4 mb-3">
+						<label for="id_name">Имя</label>
+						<input class="form-control" id="id_name" placeholder="Иван" type="text" name="name" maxlength="50" th:value="${values['name']}" required>
+						<div class="invalid-feedback">
+							Введите Ваше имя.
+				        </div>
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="id_middle_name">Отчество</label>
+						<input class="form-control" id="id_middle_name" placeholder="Иванович" type="text" name="middle_name" maxlength="50" th:value="${values['middle_name']}" required>
+						<div class="invalid-feedback">
+							Введите Ваше отчество.
+				        </div>
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="id_lastname">Фамилия</label>
+						<input class="form-control" id="id_lastname" placeholder="Иванов" type="text" name="lastname" maxlength="50" th:value="${values['lastname']}" required>
+						<div class="invalid-feedback">
+							Введите Вашу фамилию.
+				        </div>
+					</div>
+				</div>
+				<div class="form-row estate-contact-row">
+					<div class="col-md-4 mb-3">
+						<label for="id_phone_number">Номер телефона</label>
+							<input class="form-control" id="id_phone_number" placeholder="Номер телефона" type="tel" name="phone_number" maxlength="25" th:value="${values.containsKey('phone_number') ? values['phone_number'] : '+7'}" required>
+						<small id="numberHelpInline" class="text-muted">
+					      По этому номеру Вам позвонят.
+					    </small>
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="id_from_email">Электронная почта</label>
+						<div class="input-group date" data-target-input="nearest">
+							  <input class="form-control" id="id_from_email" placeholder="name@example.org" type="email" name="from_email" maxlength="30" th:value="${values['from_email']}" required>
+						</div>
+						<small id="dateHelpInline" class="text-muted">
+					      Мы свяжемся с Вами по этому адресу.
+					    </small>
+				</div>
+					<div class="col-md-4 mb-3">
+						<label for="id_time_of_calling">Дата и время</label>
+<div class="estate-dt-control" data-moscow-picker><input id="id_time_of_calling" class="form-control" type="datetime-local" step="60" name="time_of_calling" aria-describedby="calling-time-help" th:value="${values['time_of_calling']}"><button type="button" class="dt-trigger" hidden aria-label="Открыть календарь" aria-expanded="false"><span class="fa fa-calendar" aria-hidden="true"></span></button></div>
+<small id="calling-time-help" class="text-muted">Время московское. Это поле можно оставить пустым.</small>
+					</div>
+					
+</div><div class="form-row">
+<div class="col-md-6 mb-3">
+						<label for="id_comment_text">Ваш комментарий к специалисту</label>
+						<textarea class="form-control" id="id_comment_text" rows="2" name="comment_text" maxlength="300" th:text="${values['comment_text']}"></textarea>
+						<small id="commentHelpInline" class="text-muted">
+					      Этот комментарий получит наш специалист.
+					    </small>
+					</div>
+				</div>
+				<div class="custom-control custom-checkbox mb-3">
+				    <input type="checkbox" class="custom-control-input" id="customControlValidation1" name="consent" th:checked="${values['consent']=='on'}" required>
+				    <label class="custom-control-label" for="customControlValidation1">Согласие на обработку персональных данных</label>
+				    <div class="invalid-feedback">Поставьте галочку</div>
+				  </div>
+				<button class="btn btn-dark btn-submit" type="submit" value="submit">Отправить</button>
+			</form><script defer src="/static/consultation-picker.js?v=2838d16d8ea2d2"></script></section></body></html>

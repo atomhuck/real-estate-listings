@@ -1,0 +1,7 @@
+/* Contact row: the timezone is stated in the visible helper and the picker dialog, not a wrapping label. */
+#forma .estate-contact-row .form-control{height:44px;min-height:44px;box-sizing:border-box}
+#forma .estate-contact-row>div>label{display:block;line-height:1.35;margin-bottom:.5rem}
+#forma .estate-contact-row .estate-dt-control,#forma .estate-contact-row .dt-trigger{height:44px}
+#forma .estate-contact-row small{display:block;margin-top:.3rem}
+@media(min-width:768px){#forma .estate-contact-row{align-items:start}}
+/* Card accordion, layout pills, badges and CTA deliberately inherit the original Django detail.css. */

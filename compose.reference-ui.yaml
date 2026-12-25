@@ -1,0 +1,9 @@
+services:
+  reference:
+    volumes:
+      - ./tests/legacy/settings_ui_reference.py:/baseline/settings_lab.py:ro
+      - ./tests/legacy/ui_reference.py:/baseline/ui_reference.py:ro
+      - ./tests/fixtures/ui-media:/ui-media:ro
+    entrypoint: [gunicorn, --bind, '0.0.0.0:8080', --workers, '1', --threads, '4', --error-logfile, '-', 'ui_reference:app']
+  edge:
+    ports: !override ["127.0.0.1:18453:8080"]
