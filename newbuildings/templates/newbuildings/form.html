@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport"
+	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+	 <!-- Bootstrap 4 -->
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+
+    <!-- Font Awesome -->
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+    <!-- Moment.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.23.0/moment.min.js" integrity="sha256-VBLiveTKyUZMEzJd6z2mhfxIqz3ZATCuVMawPZGzIfA=" crossorigin="anonymous"></script>
+
+    <!-- Tempus Dominus Bootstrap 4 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.1.2/css/tempusdominus-bootstrap-4.min.css" integrity="sha256-XPTBwC3SBoWHSmKasAk01c08M6sIA5gF5+sRxqak2Qs=" crossorigin="anonymous" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.1.2/js/tempusdominus-bootstrap-4.min.js" integrity="sha256-z0oKYg6xiLq3yJGsp/LsY9XykbweQlHl42jHv2XTBz4=" crossorigin="anonymous"></script>
+
+	<!-- Bootstrap CSS (jsDelivr CDN) -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+	<!-- Bootstrap Bundle JS (jsDelivr CDN) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+	{% load static %}
+	<link rel="stylesheet" type="text/css" href="{% static 'newbuildings/slider.css' %}">
+
+	{% load humanize %}
+
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+	<title>Каталог новостроек</title>
+	<link rel="shortcut icon" href="media/logo/logopups.png"/>
+
+
+
+	<style type="text/css">
+		:root{
+			--bg: #EAE6DD;
+			--surface: #FFFFFF;
+			--ink: #201D19;
+			--ink-soft: #6B6558;
+			--brick: #A8452E;
+			--brick-dark: #832F1D;
+			--blueprint: #2C4356;
+			--blueprint-light: #4A6B85;
+			--line: #D9D3C5;
+		}
+
+		*{ box-sizing: border-box; }
+
+		html{ scroll-behavior: smooth; }
+
+		body{
+			background-color: var(--bg);
+			background-image:
+				linear-gradient(90deg, rgba(44,67,86,.045) 1px, transparent 1px),
+				linear-gradient(rgba(44,67,86,.045) 1px, transparent 1px);
+			background-size: 42px 42px;
+			font-family: 'Inter', sans-serif;
+			color: var(--ink);
+		}
+
+		a{ text-decoration: none; color: var(--blueprint); }
+		a:hover{ text-decoration: none; color: var(--brick); }
+
+		h1{ color: var(--ink); margin: 0; }
+
+		hr{
+			display: block;
+			margin: 1.75rem 0;
+			border: none;
+			border-top: 1px solid var(--line);
+		}
+
+		/* ---------- Header (shared with catalog page) ---------- */
+		header{
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			background: rgba(234, 230, 221, 0.92);
+			backdrop-filter: blur(8px);
+			border-bottom: 1px solid var(--line);
+		}
+		.header{
+			max-width: 1240px;
+			margin: 0 auto !important;
+			padding: 1.1rem 1.5rem !important;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			flex-wrap: wrap;
+		}
+		.header hr{ display: none; }
+		.logo a{ display: flex; align-items: center; }
+		.logo h1{
+			font-family: 'Fraunces', serif;
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: -0.01em;
+			width: auto !important;
+			color: var(--ink);
+			line-height: 1.1;
+		}
+		.logo strong{ font-weight: 600; }
+		header ul{ list-style: none; margin: 0; padding: 0; }
+		header ul li a{
+			display: inline-flex;
+			align-items: center;
+			gap: .55rem;
+			background: var(--brick);
+			color: #fff;
+			padding: .65rem 1.2rem;
+			border-radius: 30px;
+			font-weight: 600;
+			font-size: .95rem;
+			transition: background .25s ease, transform .25s ease;
+		}
+		header ul li a:hover{ background: var(--brick-dark); color: #fff; transform: translateY(-2px); }
+		header ul li strong{ display: none; }
+
+		/* ---------- Page shell ---------- */
+		.page-container{
+			max-width: 900px;
+			margin: 0 auto !important;
+			padding: 2.5rem 1.5rem !important;
+		}
+
+		/* ---------- Alert / messages ---------- */
+		.alert{
+			background: var(--surface) !important;
+			border: 1px solid var(--brick) !important;
+			border-left: 4px solid var(--brick) !important;
+			color: var(--ink) !important;
+			border-radius: 8px !important;
+			padding: 1rem 1.25rem !important;
+			font-size: .95rem;
+		}
+
+		/* ---------- Form card ---------- */
+		.consult-card{
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 12px;
+			padding: 2.25rem 2.4rem 2.5rem;
+			box-shadow: 0 24px 60px rgba(32,29,25,.08);
+		}
+		.consult-eyebrow{
+			font-family: 'IBM Plex Mono', monospace;
+			font-size: .72rem;
+			letter-spacing: .12em;
+			text-transform: uppercase;
+			color: var(--brick);
+			margin: 0 0 .5rem 0;
+		}
+		.consult-card h3{
+			font-family: 'Fraunces', serif;
+			font-size: 1.5rem;
+			font-weight: 600;
+			margin: 0 0 .25rem 0;
+			line-height: 1.35;
+			color: var(--ink);
+		}
+
+		.consult-card label{
+			font-size: .82rem;
+			font-weight: 600;
+			letter-spacing: .01em;
+			color: var(--ink-soft);
+			margin-bottom: .35rem;
+			display: block;
+		}
+		.consult-card input.form-control,
+		.consult-card textarea.form-control,
+		.consult-card select.form-control{
+			border: 1px solid var(--line) !important;
+			border-radius: 6px !important;
+			padding: .55rem .8rem !important;
+			font-family: 'Inter', sans-serif;
+			background: #FCFBF8 !important;
+			color: var(--ink);
+			transition: border-color .2s ease, box-shadow .2s ease;
+		}
+		.consult-card input.form-control:focus,
+		.consult-card textarea.form-control:focus,
+		.consult-card select.form-control:focus{
+			border-color: var(--brick) !important;
+			box-shadow: 0 0 0 .15rem rgba(168,69,46,.15) !important;
+			outline: none;
+		}
+		.consult-card small.text-muted{
+			color: var(--ink-soft) !important;
+			font-size: .78rem;
+		}
+		.consult-card .input-group-text{
+			background: #F2EFE7;
+			border: 1px solid var(--line);
+			color: var(--ink-soft);
+		}
+		.consult-card .input-group-append [data-toggle="datetimepicker"]{
+			cursor: pointer;
+		}
+
+		.custom-control-label{ color: var(--ink); font-size: .92rem; }
+		.custom-control-input:checked ~ .custom-control-label::before{
+			background-color: var(--brick) !important;
+			border-color: var(--brick) !important;
+		}
+
+		.btn-submit{
+			background: var(--ink) !important;
+			border: none !important;
+			color: #fff !important;
+			padding: .7rem 1.9rem !important;
+			border-radius: 6px !important;
+			font-weight: 600;
+			letter-spacing: .01em;
+			transition: background .2s ease, transform .2s ease;
+		}
+		.btn-submit:hover{ background: var(--brick) !important; transform: translateY(-2px); }
+
+		/* ---------- Footer ---------- */
+		footer{
+			opacity: 1;
+			padding: 2.5rem 1.5rem;
+			text-align: center;
+			margin-top: 3rem;
+			transition: opacity 0.3s ease;
+			animation: colorAnimation 8s ease infinite;
+			position: static;
+			backdrop-filter: none;
+			border-bottom: none;
+		}
+		@keyframes colorAnimation{
+			0%   { background-color: var(--blueprint); }
+			25%  { background-color: var(--blueprint-light); }
+			50%  { background-color: var(--brick); }
+			75%  { background-color: var(--brick-dark); }
+			100% { background-color: var(--blueprint); }
+		}
+		.footer-text p{
+			color: #fff;
+			font-family: 'Fraunces', serif;
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: .01em;
+			margin: 0;
+		}
+
+		@media (max-width: 576px){
+			.header{ padding: .9rem 1.1rem !important; }
+			.logo h1{ font-size: 1.2rem; }
+			.consult-card{ padding: 1.6rem 1.4rem 1.9rem; }
+		}
+	</style>
+
+
+
+</head>
+<body>
+	<header>
+	<div class="header m-4 p-4">
+		<div class="logo"><a href="{% url 'index' %}"><h1 style="width:20vw;height:auto;"><strong>Новостройки Краснодара</strong></h1></a></div>
+		<ul>
+
+		</ul>
+		<hr>
+		</div>
+	</header>
+
+	<div class="page-container">
+		{% if messages %}
+			<div class="container" style="padding:0; margin-bottom:1.5rem;">
+				<div class="alert alert-warning alert-dismissible fade show" role="alert">
+			    {% for message in messages %}
+			        {{ message }}
+			    {% endfor %}
+				  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+				</div>
+			</div>
+		{% endif %}
+
+		<div class="consult-card">
+			<p class="consult-eyebrow">Заявка на консультацию</p>
+			<form method="POST" class="needs-validation" novalidate>{% csrf_token %}
+			<h3>Оставьте свой номер и Вас проконсультирует наш специалист!</h3><hr>
+				<div class="form-row">
+					<div class="col-md-4 mb-3">
+						<label for="validationTooltip01">Имя</label>
+						{{ form.name }}
+						<div class="invalid-feedback">
+							Введите Ваше имя.
+				        </div>
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="validationTooltip03">Отчество</label>
+						{{ form.middle_name }}
+						<div class="invalid-feedback">
+							Введите Ваше отчество.
+				        </div>
+					</div>
+					<div class="col-md-4 mb-3">
+						<label for="validationTooltip02">Фамилия</label>
+						{{ form.lastname }}
+						<div class="invalid-feedback">
+							Введите Вашу фамилию.
+				        </div>
+					</div>
+				</div>
+				<div class="form-row">
+					<div class="col-md-3 mb-3">
+						<label for="validationTooltip04">Номер телефона</label>
+							{{ form.phone_number }}
+						<small id="numberHelpInline" class="text-muted">
+					      По этому номеру Вам позвонят.
+					    </small>
+					</div>
+					<div class="col-md-3 mb-3">
+						<label for="validationTooltip02">Введите свою почту</label></label>
+						<div class="input-group date" data-target-input="nearest">
+							  {{ form.from_email }}
+						</div>
+						<small id="dateHelpInline" class="text-muted">
+					      Мы свяжемся с Вами по этому адрессу
+					    </small>
+				</div>
+					<div class="col-md-3 mb-3">
+						<label for="validationTooltip05">Дата и время консультации</label>
+						<div class="input-group date" id="datetimepicker1" data-target-input="nearest">
+							  {{ form.time_of_calling}}
+							  <div class="input-group-append" data-target="#datetimepicker1" data-toggle="datetimepicker">
+							    <div class="input-group-text"><i class="fa fa-calendar"></i></div>
+							  </div>
+						</div>
+						<small id="dateHelpInline" class="text-muted">
+					      Вам позвонят в это время.
+					    </small>
+					</div>
+					<div class="col-md-6 mb-3">
+						<label for="validationTooltip06">Ваш комментарий к специалисту</label>
+						{{ form.comment_text }}
+						<small id="commentHelpInline" class="text-muted">
+					      Этот комментарий получит наш специалист.
+					    </small>
+					</div>
+				</div>
+				<div class="custom-control custom-checkbox mb-3">
+				    <input type="checkbox" class="custom-control-input" id="customControlValidation1" required>
+				    <label class="custom-control-label" for="customControlValidation1">Согласие на обработку персональных данных</label>
+				    <div class="invalid-feedback">Поставьте галочку</div>
+				  </div>
+				<button class="btn btn-dark btn-submit" type="submit" value="submit">Отправить</button>
+			</form>
+		</div>
+	</div>
+
+<script>
+	// Example starter JavaScript for disabling form submissions if there are invalid fields
+	(function() {
+	  'use strict';
+	  window.addEventListener('load', function() {
+	    // Fetch all the forms we want to apply custom Bootstrap validation styles to
+	    var forms = document.getElementsByClassName('needs-validation');
+	    // Loop over them and prevent submission
+	    var validation = Array.prototype.filter.call(forms, function(form) {
+	      form.addEventListener('submit', function(event) {
+	        if (form.checkValidity() === false) {
+	          event.preventDefault();
+	          event.stopPropagation();
+	        }
+	        form.classList.add('was-validated');
+	      }, false);
+	    });
+	  }, false);
+	})();
+	</script>
+
+	<script>
+	  $(function () {
+	    $("#datetimepicker1").datetimepicker({
+	      format: 'DD/MM/YYYY HH:mm',
+	      language: 'ru',
+	      minDate: new Date()
+	    });
+	  });
+	</script>
+	<footer>
+		<div class="footer-text"><p>Новостройки Краснодара</p></div>
+	</footer>
+</body>
+</html>

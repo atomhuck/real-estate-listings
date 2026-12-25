@@ -1,0 +1,1119 @@
+{% load humanize %}
+<!doctype html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport"
+	      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+	<meta http-equiv="X-UA-Compatible" content="ie=edge">
+	<!-- Bootstrap 4 -->
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/css/bootstrap.min.css" integrity="sha384-GJzZqFGwb1QTTN6wy59ffF1BuGJpLSa9DkKMp0DgiMDm4iYMj70gZWKYbI706tWS" crossorigin="anonymous">
+    <script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.6/umd/popper.min.js" integrity="sha384-wHAiFfRlMFy6i5SRaxvfOCifBUQy1xHdJ/yoi7FRNXMRBu5WHdZYu1hA6ZOblgut" crossorigin="anonymous"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.2.1/js/bootstrap.min.js" integrity="sha384-B0UglyR+jN6CkvvICOB2joaf5I4l3gm9GU6Hc1og6Ls7i6U/mkkaduKaBhlAXv9k" crossorigin="anonymous"></script>
+
+
+	<!--numral.js-->
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/numeral.js/2.0.6/numeral.min.js"></script>
+
+
+    <!-- Font Awesome -->
+    <link href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-wvfXpqpZZVQGK6TAh5PVlGOfQNHSoD2xbE+QkPxCAFlNEevoEH3Sl0sibVcOQVnN" crossorigin="anonymous">
+
+    <!-- Moment.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.23.0/moment.min.js" integrity="sha256-VBLiveTKyUZMEzJd6z2mhfxIqz3ZATCuVMawPZGzIfA=" crossorigin="anonymous"></script>
+
+
+	<!-- Bootstrap CSS (jsDelivr CDN) -->
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
+	<!-- Bootstrap Bundle JS (jsDelivr CDN) -->
+	<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
+
+    <!-- Tempus Dominus Bootstrap 4 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.1.2/css/tempusdominus-bootstrap-4.min.css" integrity="sha256-XPTBwC3SBoWHSmKasAk01c08M6sIA5gF5+sRxqak2Qs=" crossorigin="anonymous" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tempusdominus-bootstrap-4/5.1.2/js/tempusdominus-bootstrap-4.min.js" integrity="sha256-z0oKYg6xiLq3yJGsp/LsY9XykbweQlHl42jHv2XTBz4=" crossorigin="anonymous"></script>
+<!--	{% load static %}-->
+<!--	<link rel="stylesheet" type="text/css" href="{% static 'newbuildings/style.css' %}">-->
+  	{% load static %}
+	<link rel="stylesheet" type="text/css" href="{% static 'newbuildings/slider.css' %}">
+
+	<!-- Fonts -->
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+
+	<title>Каталог новостроек</title>
+	<link rel="shortcut icon" href="media/logo/logopups.png"/>
+
+
+
+
+
+
+	<style type="text/css">
+		:root{
+			--bg: #EAE6DD;
+			--surface: #FFFFFF;
+			--ink: #201D19;
+			--ink-soft: #6B6558;
+			--brick: #A8452E;
+			--brick-dark: #832F1D;
+			--blueprint: #2C4356;
+			--blueprint-light: #4A6B85;
+			--line: #D9D3C5;
+		}
+
+		*{ box-sizing: border-box; }
+
+		html{ scroll-behavior: smooth; }
+
+		html, body{
+			overflow-x: hidden;
+			max-width: 100%;
+		}
+
+		body{
+			background-color: var(--bg);
+			background-image:
+				linear-gradient(90deg, rgba(44,67,86,.045) 1px, transparent 1px),
+				linear-gradient(rgba(44,67,86,.045) 1px, transparent 1px);
+			background-size: 42px 42px;
+			font-family: 'Inter', sans-serif;
+			color: var(--ink);
+		}
+
+		a{
+			text-decoration: none;
+			color: var(--blueprint);
+		}
+		a:hover{
+			text-decoration: none;
+			color: var(--brick);
+		}
+
+		h1{ color: var(--ink); margin: 0; }
+
+		hr{
+			display: block;
+			margin: 2.25rem 0;
+			border: none;
+			border-top: 1px solid var(--line);
+		}
+
+		/* ---------- Layout shell ---------- */
+		.page-container{
+			max-width: 1240px;
+			margin: 0 auto !important;
+			padding: 2rem 1.5rem !important;
+		}
+
+		/* ---------- Header ---------- */
+		.site-header{
+			position: sticky;
+			top: 0;
+			z-index: 100;
+			background: rgba(234, 230, 221, 0.92);
+			backdrop-filter: blur(8px);
+			border-bottom: 1px solid var(--line);
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+		.header-inner{
+			max-width: 1240px;
+			margin: 0 auto;
+			padding: 1.1rem 1.5rem;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			flex-wrap: wrap;
+		}
+		.logo-link{ display:flex; align-items:center; }
+		.logo{
+			font-family: 'Fraunces', serif;
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: -0.01em;
+			color: var(--ink);
+			line-height: 1.1;
+		}
+		.logo strong{ font-weight: 600; }
+		.header-contact{ list-style: none; margin: 0; padding: 0; }
+		.btn-whatsapp{
+			display: inline-flex;
+			align-items: center;
+			gap: .55rem;
+			background: var(--brick);
+			color: #fff;
+			padding: .65rem 1.2rem;
+			border-radius: 30px;
+			font-weight: 600;
+			font-size: .95rem;
+			transition: background .25s ease, transform .25s ease;
+		}
+		.btn-whatsapp i{ font-size: 1.05rem; }
+		.btn-whatsapp:hover{
+			background: var(--brick-dark);
+			color: #fff;
+			transform: translateY(-2px);
+		}
+
+		/* ---------- Notice band ---------- */
+		.notice-band{
+			display: flex;
+			align-items: center;
+			gap: 1rem;
+			background: linear-gradient(120deg, var(--blueprint), var(--blueprint-light));
+			color: #fff;
+			padding: 1.35rem 1.75rem;
+			border-radius: 10px;
+			margin: 0 0 2.25rem 0;
+		}
+		.notice-band i{
+			font-size: 1.6rem;
+			opacity: .85;
+			flex-shrink: 0;
+		}
+		.notice-band p{ margin: 0; font-size: 1.02rem; line-height: 1.45; }
+		.notice-band a{
+			color: #fff;
+			font-weight: 700;
+			text-decoration: underline;
+			text-underline-offset: 3px;
+		}
+		.notice-band a:hover{ color: #F4E3D8; }
+
+		/* ---------- Catalog filters ---------- */
+		.catalog-filter{
+			display: grid;
+			grid-template-columns: minmax(0, 1.15fr) minmax(320px, 640px);
+			gap: 1.25rem;
+			align-items: stretch;
+			margin-bottom: 2.5rem;
+		}
+		.search-card{
+			background: var(--ink);
+			color: #fff;
+			border-radius: 10px;
+			padding: 1.75rem 1.9rem;
+			min-height: 100%;
+			display: flex;
+			flex-direction: column;
+			justify-content: center;
+		}
+		.search-card .budget-eyebrow{
+			color: #F4E3D8;
+		}
+		.search-card h3{
+			font-family: 'Fraunces', serif;
+			font-size: 1.45rem;
+			font-weight: 600;
+			margin: 0 0 1.1rem 0;
+			color: #fff;
+		}
+		.search-field{
+			position: relative;
+		}
+		.search-field > .fa-search{
+			position: absolute;
+			left: 1rem;
+			top: 50%;
+			transform: translateY(-50%);
+			color: var(--brick);
+			z-index: 2;
+		}
+		.search-field input{
+			width: 100%;
+			height: 48px;
+			padding-left: 2.75rem !important;
+			padding-right: 2.75rem !important;
+			border-radius: 6px !important;
+			background: #fff;
+		}
+		.search-clear{
+			position: absolute;
+			right: .65rem;
+			top: 50%;
+			transform: translateY(-50%);
+			width: 30px;
+			height: 30px;
+			border: none;
+			border-radius: 50%;
+			background: #F2EFE7;
+			color: var(--ink-soft);
+			display: none;
+			align-items: center;
+			justify-content: center;
+			cursor: pointer;
+			z-index: 3;
+			transition: background .2s ease, color .2s ease;
+		}
+		.search-clear:hover{
+			background: var(--brick);
+			color: #fff;
+		}
+		.search-clear.is-visible{
+			display: flex;
+		}
+		.search-suggestions{
+			position: absolute;
+			top: calc(100% + .45rem);
+			left: 0;
+			right: 0;
+			max-height: 240px;
+			overflow-y: auto;
+			background: #fff;
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			box-shadow: 0 16px 34px rgba(37, 43, 46, .18);
+			display: none;
+			z-index: 20;
+		}
+		.search-suggestions.is-visible{
+			display: block;
+		}
+		.search-suggestion{
+			width: 100%;
+			border: none;
+			background: transparent;
+			color: var(--ink);
+			display: block;
+			font-family: 'IBM Plex Mono', monospace;
+			font-size: .92rem;
+			line-height: 1.35;
+			padding: .75rem 1rem;
+			text-align: left;
+			cursor: pointer;
+		}
+		.search-suggestion:hover,
+		.search-suggestion:focus,
+		.search-suggestion.is-active{
+			background: #F2EFE7;
+			outline: none;
+		}
+		.budget-card{
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 10px;
+			padding: 1.75rem 1.9rem;
+			min-height: 100%;
+		}
+		.budget-eyebrow{
+			font-family: 'IBM Plex Mono', monospace;
+			font-size: .72rem;
+			letter-spacing: .12em;
+			text-transform: uppercase;
+			color: var(--brick);
+			margin: 0 0 .4rem 0;
+		}
+		.budget-card h3{
+			font-family: 'Fraunces', serif;
+			font-size: 1.25rem;
+			font-weight: 600;
+			margin: 0 0 1.1rem 0;
+			color: var(--ink);
+		}
+		.budget-fields{
+			display: flex;
+			gap: 1rem;
+			flex-wrap: wrap;
+			align-items: center;
+		}
+		.budget-fields .input-group{
+			flex: 1 1 200px;
+			min-width: 180px;
+		}
+		.price-range{
+			flex: 1 1 100%;
+			margin: .35rem 0 .1rem;
+		}
+		.price-range-track{
+			position: relative;
+			height: 38px;
+		}
+		.price-range-track::before,
+		.price-range-fill{
+			content: "";
+			position: absolute;
+			left: 0;
+			right: 0;
+			top: 50%;
+			height: 4px;
+			border-radius: 999px;
+			transform: translateY(-50%);
+		}
+		.price-range-track::before{
+			background: #DED8CA;
+		}
+		.price-range-fill{
+			background: var(--brick);
+		}
+		.price-range input[type="range"]{
+			position: absolute;
+			left: 0;
+			top: 0;
+			width: 100%;
+			height: 38px;
+			margin: 0;
+			padding: 0 !important;
+			background: transparent;
+			border: none !important;
+			pointer-events: none;
+			-webkit-appearance: none;
+			appearance: none;
+			z-index: 2;
+		}
+		.price-range input[type="range"]::-webkit-slider-thumb{
+			width: 22px;
+			height: 22px;
+			border: 3px solid #fff;
+			border-radius: 50%;
+			background: var(--brick);
+			box-shadow: 0 4px 12px rgba(37,43,46,.22);
+			cursor: pointer;
+			pointer-events: auto;
+			-webkit-appearance: none;
+			appearance: none;
+		}
+		.price-range input[type="range"]::-moz-range-thumb{
+			width: 18px;
+			height: 18px;
+			border: 3px solid #fff;
+			border-radius: 50%;
+			background: var(--brick);
+			box-shadow: 0 4px 12px rgba(37,43,46,.22);
+			cursor: pointer;
+			pointer-events: auto;
+		}
+		.price-range-labels{
+			display: flex;
+			justify-content: space-between;
+			color: var(--ink-soft);
+			font-family: 'IBM Plex Mono', monospace;
+			font-size: .78rem;
+		}
+		#filter-form .input-group-text{
+			background: #F2EFE7;
+			border: 1px solid var(--line);
+			color: var(--ink-soft);
+			font-weight: 600;
+		}
+		#filter-form input{
+			border: 1px solid var(--line) !important;
+			font-family: 'IBM Plex Mono', monospace;
+		}
+		#filter-form input:focus{
+			border-color: var(--brick) !important;
+			box-shadow: 0 0 0 .15rem rgba(168,69,46,.15) !important;
+			outline: none;
+		}
+		#filter-form .price-range input[type="range"],
+		#filter-form .price-range input[type="range"]:focus{
+			border: none !important;
+			box-shadow: none !important;
+			outline: none;
+		}
+		.btn-submit{
+			background: var(--ink) !important;
+			border: none !important;
+			color: #fff !important;
+			padding: .6rem 1.6rem !important;
+			border-radius: 6px !important;
+			font-weight: 600;
+			letter-spacing: .01em;
+			transition: background .2s ease;
+		}
+		.btn-submit:hover{ background: var(--brick) !important; }
+		.btn-reset{
+			background: transparent !important;
+			border: none !important;
+			color: var(--ink-soft) !important;
+			padding: .35rem .2rem !important;
+			border-radius: 0 !important;
+			font-weight: 600;
+			text-decoration: none !important;
+			display: inline-flex;
+			align-items: center;
+			gap: .35rem;
+			transition: color .2s ease;
+		}
+		.btn-reset:hover{
+			color: var(--brick) !important;
+		}
+
+		@media (max-width: 900px){
+			.catalog-filter{
+				grid-template-columns: 1fr;
+			}
+		}
+
+		/* ---------- Section heading ---------- */
+		.section-heading{
+			display: flex;
+			align-items: baseline;
+			gap: .75rem;
+			margin: 2.5rem 0 1.5rem 0;
+		}
+		.section-heading h2{
+			font-family: 'Fraunces', serif;
+			font-size: 1.4rem;
+			font-weight: 600;
+			margin: 0;
+			color: var(--ink);
+		}
+		.section-heading .rule{
+			flex: 1;
+			height: 1px;
+			background: var(--line);
+		}
+
+		/* ---------- Property grid ---------- */
+		.properties-row{
+			display: flex !important;
+			flex-wrap: wrap;
+			gap: 1.75rem;
+			margin: 0 0 1.75rem 0 !important;
+		}
+		.property-col{
+			flex: 1 1 250px;
+			max-width: 290px;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+		.property-card{
+			background: var(--surface);
+			border: 1px solid var(--line);
+			border-radius: 8px;
+			overflow: hidden;
+			height: 100%;
+			display: flex;
+			flex-direction: column;
+			transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
+		}
+		.property-card:hover{
+			transform: translateY(-6px);
+			box-shadow: 0 22px 44px rgba(32, 29, 25, .16);
+			border-color: var(--brick);
+		}
+		.property-frame{
+			position: relative;
+			overflow: hidden;
+			aspect-ratio: 1 / 1;
+			background: #E4DFD3;
+			display: block;
+		}
+		.property-frame img{
+			width: 100%;
+			height: 100%;
+			object-fit: cover;
+			transform: scale(1);
+			transition: transform 1.5s ease;
+			display: block;
+		}
+		.property-card:hover .property-frame img{
+			transform: scale(1.14);
+		}
+		.property-body{
+			padding: 1.1rem 1.2rem 1.35rem;
+			display: flex;
+			flex-direction: column;
+			gap: .6rem;
+			flex: 1;
+		}
+		.property-title{
+			font-family: 'Fraunces', serif;
+			font-size: 1.05rem;
+			font-weight: 600;
+			line-height: 1.32;
+			color: var(--ink);
+			margin: 0;
+		}
+		.property-meta{
+			list-style: none;
+			margin: 0;
+			padding: 0;
+			display: flex;
+			flex-direction: column;
+			gap: .5rem;
+			margin-top: auto;
+		}
+		.price-tag{
+			font-family: 'IBM Plex Mono', monospace;
+			background: var(--blueprint);
+			color: #fff;
+			padding: .4rem .75rem;
+			border-radius: 4px;
+			font-size: .83rem;
+			letter-spacing: .01em;
+			display: inline-flex;
+			align-items: center;
+			gap: .4rem;
+			width: fit-content;
+			max-width: 100%;
+			overflow-wrap: anywhere;
+			word-break: break-word;
+			white-space: normal;
+		}
+
+		/* ---------- Pagination ---------- */
+		.pagination{
+			gap: .3rem;
+			margin-top: 1rem;
+			flex-wrap: wrap;
+			row-gap: .5rem;
+		}
+		.page-link{
+			border: none !important;
+			background: transparent !important;
+			color: var(--ink-soft) !important;
+			font-family: 'IBM Plex Mono', monospace;
+			font-size: .82rem;
+			border-radius: 6px !important;
+			padding: .5rem .85rem !important;
+			transition: background .2s ease, color .2s ease;
+			display: inline-flex;
+			align-items: center;
+			gap: .4rem;
+		}
+		.page-link:hover{ background: var(--line) !important; color: var(--ink) !important; }
+		.page-item.active .page-link{ background: var(--brick) !important; color: #fff !important; }
+		.page-item.disabled .page-link{ color: #C6C0B3 !important; }
+
+		/* ---------- Footer ---------- */
+		footer{
+			opacity: 1;
+			padding: 2.5rem 1.5rem;
+			text-align: center;
+			width: 100%;
+			margin-top: 3rem;
+			transition: opacity 0.3s ease;
+			animation: colorAnimation 8s ease infinite;
+		}
+		@keyframes colorAnimation{
+			0%   { background-color: var(--blueprint); }
+			25%  { background-color: var(--blueprint-light); }
+			50%  { background-color: var(--brick); }
+			75%  { background-color: var(--brick-dark); }
+			100% { background-color: var(--blueprint); }
+		}
+		.footer-text{
+			color: #fff;
+			font-family: 'Fraunces', serif;
+			font-size: 1.5rem;
+			font-weight: 600;
+			letter-spacing: .01em;
+			margin: 0;
+		}
+
+		@media (max-width: 576px){
+			.header-inner{ padding: .9rem 1.1rem; }
+			.logo{ font-size: 1.2rem; }
+			.notice-band{ flex-direction: column; align-items: flex-start; }
+			.property-col{ max-width: 100%; flex: 1 1 100%; }
+			.price-tag{ font-size: .78rem; padding: .38rem .65rem; }
+			.pagination{ justify-content: center; }
+			.page-text{ display: none; }
+			.page-link{ padding: .5rem .65rem !important; font-size: .95rem; }
+		}
+	</style>
+</head>
+<body>
+	<header class="site-header">
+		<div class="header-inner">
+			<a href="{% url 'index' %}" class="logo-link"><h1 class="logo"><strong>Новостройки Краснодара</strong></h1></a>
+			<ul class="header-contact">
+
+			</ul>
+		</div>
+	</header>
+
+	<div class="page-container">
+		<div class="notice-band">
+			<i class="fa fa-info-circle"></i>
+			<p>Если у Вас возникли вопросы, оставьте заявку и Вам позвонит наш специалист. Оставить заявку можно <a href="{% url 'form' %}">тут.</a></p>
+		</div>
+
+		<form id="filter-form" action="{{ request.path }}" method="get" novalidate>
+			<div class="catalog-filter">
+				<div class="search-card">
+					<p class="budget-eyebrow">Поиск</p>
+					<h3>Найти жилой комплекс</h3>
+					<div class="search-field">
+						<i class="fa fa-search"></i>
+						{{ filter.form.name_text }}
+						<div class="search-suggestions" aria-label="Подсказки поиска">
+							{% for building_name in building_names %}
+								<button class="search-suggestion" type="button" data-building-name="{{ building_name }}">{{ building_name }}</button>
+							{% endfor %}
+						</div>
+						<button class="search-clear" type="button" aria-label="Очистить поиск"><i class="fa fa-times"></i></button>
+					</div>
+				</div>
+
+				<div class="budget-card">
+					<p class="budget-eyebrow">Фильтр</p>
+					<h3>Ваш бюджет</h3>
+					<div class="budget-fields">
+						<div class="input-group mb-0">
+						    <span class="input-group-text">₽</span>
+						    {{ filter.form.price__gt }}
+						</div>
+
+						<div class="input-group mb-0">
+						    {{ filter.form.price__lt }}
+						    <span class="input-group-text">₽</span>
+						</div>
+
+						<div class="price-range" data-min="{{ price_min }}" data-max="{{ price_max }}">
+							<div class="price-range-track">
+								<span class="price-range-fill"></span>
+								<input id="price-range-min" type="range" min="{{ price_min }}" max="{{ price_max }}" step="100000" value="{{ price_min }}" aria-label="Минимальная цена">
+								<input id="price-range-max" type="range" min="{{ price_min }}" max="{{ price_max }}" step="100000" value="{{ price_max }}" aria-label="Максимальная цена">
+							</div>
+							<div class="price-range-labels">
+								<span>от {{ price_min|intcomma }} ₽</span>
+								<span>до {{ price_max|intcomma }} ₽</span>
+							</div>
+						</div>
+
+						<button class="btn btn-dark btn-submit" type="submit" value="submit">Показать</button>
+						<a class="btn btn-reset" href="{{ request.path }}"><i class="fa fa-undo"></i> Сбросить фильтры</a>
+					</div>
+				</div>
+			</div>
+		</form>
+
+		<div class="section-heading">
+			<h2>Новостройки</h2>
+			<span class="rule"></span>
+		</div>
+
+		<div class="row properties-row">
+		{% for obj in page_obj %}
+			<div class="col m-2 p-2 property-col">
+				<div class="property-card">
+					<a href="{% url 'detail' obj.id %}">
+          <div class="property-frame"><img src="{{ obj.img_url }}" title="{{ obj.name_text }}" alt="Фотография ЖК"></div>
+					</a>
+					<div class="property-body">
+						<h3 class="property-title">{{ obj.name_text }}</h3>
+						<ul class="property-meta">
+							<li><span class="price-tag">От {{ obj.price | intcomma }} р.</span></li>
+<!--					<li> {{ obj.address_text }}</li>-->
+						</ul>
+					</div>
+				</div>
+			</div>
+			{% if forloop.counter|divisibleby:4 %}
+				</div>
+				<div class="row properties-row">
+			{% endif %}
+		{% endfor %}
+	</div>
+	</div>
+
+    <nav aria-label="Score pagination" class="text-center mb-4">
+         <ul class="pagination pagination-sm justify-content-center">
+             {% if page_obj.has_previous %}
+             <li class="page-item">
+                 <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.previous_page_number }}"><i class="fa fa-angle-left"></i><span class="page-text"> Предыдущая страница</span></a>
+             </li>
+             {% else %}
+             <li class="page-item disabled">
+                                   <span class = "page-link"><i class="fa fa-angle-left"></i><span class="page-text"> Предыдущая страница</span></span>
+             </li>
+             {% endif %}
+                                 <! - Главная страница ->
+            {% if page_obj.number == 1 %}
+                <li class="page-item active">
+                    <span class="page-link">
+                        {{ page_obj.number }}
+                        <span class="sr-only">(current)</span>
+                    </span>
+                </li>
+            {% else %}
+                  <li class="page-item">
+                      <a class="page-link" href="?{{ request.GET.urlencode }}&page=1">1</a>
+                  </li>
+            {% endif %}
+
+              {% for page_num in page_obj.paginator.page_range %}
+                  {% if page_num != 1 and page_num != page_obj.paginator.num_pages %}
+
+                    {% if page_obj.number == page_num %}
+                        <li class="page-item active">
+                            <span class="page-link">
+                                {{ page_num }}
+                                <span class="sr-only">(current)</span>
+                            </span>
+                        </li>
+                                                 <! - Следующие три страницы->
+                    {% elif page_obj.number|add:-3 == page_num %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                    {% elif page_obj.number|add:-2 == page_num %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                    {% elif page_obj.number|add:-1 == page_num %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                                                 <! - Следующие три страницы->
+                    {% elif page_obj.number|add:3 == page_num %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                    {% elif page_obj.number|add:2 == page_num %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                    {% elif page_obj.number|add:1 == page_num %}
+                        <li class="page-item">
+                            <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_num }}">{{ page_num }}</a>
+                        </li>
+                    {% endif %}
+                  {% endif %}
+                {% endfor %}
+                                 <! - Последняя страница->
+                {% if page_obj.paginator.num_pages > 1 %}
+                    {% if page_obj.number == page_obj.paginator.num_pages %}
+                        <li class="page-item active">
+                            <span class="page-link">
+                                {{ page_obj.paginator.num_pages }}
+                                <span class="sr-only">(current)</span>
+                            </span>
+                        </li>
+                    {% else %}
+                          <li class="page-item">
+                              <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.paginator.num_pages }}">{{ page_obj.paginator.num_pages }}</a>
+                          </li>
+                    {% endif %}
+                {% endif %}
+
+                {% if page_obj.has_next %}
+                    <li class="page-item">
+                                                 <a class="page-link" href="?{{ request.GET.urlencode }}&page={{ page_obj.next_page_number }}"><span class="page-text">Следующая страница </span><i class="fa fa-angle-right"></i></a>
+                    </li>
+                {% else %}
+                    <li class="page-item disabled">
+                                                 <span class = "page-link"><span class="page-text">Следующая страница </span><i class="fa fa-angle-right"></i></span>
+                    </li>
+                {% endif %}
+         </ul>
+
+    </nav>
+
+
+
+	<footer class="footer">
+	  <div class="container">
+	    <p class="footer-text">Новостройки Краснодара</p>
+	  </div>
+	</footer>
+	<script>
+		numeral.register('locale', 'ru', {
+	    delimiters: {
+	        thousands: ' ',
+	        decimal: ','
+	    },
+	    abbreviations: {
+	        thousand: 'тыс.',
+	        million: 'млн',
+	        billion: 'млрд',
+	        trillion: 'трлн'
+	    },
+	    ordinal: function (number) {
+	        return number === 1 ? 'er' : 'ème';
+	    },
+	    currency: {
+	        symbol: '₽'
+	    }
+	});
+
+	numeral.locale('ru');
+</script>
+	<script>
+		function formatNumber(input) {
+		  var digits = input.value.replace(/[^\d]/g, '');
+		  input.value = digits.replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+	}
+	</script>
+
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+		  // Получаем ссылку на форму
+		  var form = document.getElementById('filter-form');
+		  var filterParams = new URLSearchParams(window.location.search);
+		  var navigationEntries = performance.getEntriesByType ? performance.getEntriesByType('navigation') : [];
+		  var isReload = navigationEntries.length ? navigationEntries[0].type === 'reload' : performance.navigation && performance.navigation.type === 1;
+		  if (isReload && window.location.search) {
+		    window.location.replace(window.location.pathname);
+		    return;
+		  }
+		  filterParams.delete('page');
+		  if ([].some.call(filterParams.keys(), function(key) { return filterParams.get(key); })) {
+		    window.history.replaceState({}, document.title, window.location.pathname);
+		  }
+
+		  var searchInput = document.querySelector('.search-field input[name="name_text"]');
+		  var searchClear = document.querySelector('.search-clear');
+		  var suggestionsBox = document.querySelector('.search-suggestions');
+		  var suggestionButtons = suggestionsBox ? suggestionsBox.querySelectorAll('.search-suggestion') : [];
+		  var activeSuggestionIndex = -1;
+		  var priceMinInput = form ? form.querySelector('input[name="price__gt"]') : null;
+		  var priceMaxInput = form ? form.querySelector('input[name="price__lt"]') : null;
+		  var priceRange = document.querySelector('.price-range');
+		  var priceRangeMin = document.getElementById('price-range-min');
+		  var priceRangeMax = document.getElementById('price-range-max');
+		  var priceRangeFill = document.querySelector('.price-range-fill');
+		  var priceLimitMin = priceRange ? parseInt(priceRange.getAttribute('data-min'), 10) || 0 : 0;
+		  var priceLimitMax = priceRange ? parseInt(priceRange.getAttribute('data-max'), 10) || 0 : 0;
+
+		  function updateSearchClear() {
+		    if (!searchInput || !searchClear) {
+		      return;
+		    }
+		    searchClear.classList.toggle('is-visible', searchInput.value.trim().length > 0);
+		  }
+
+		  function updateSearchSuggestions() {
+		    if (!searchInput || !suggestionsBox) {
+		      return;
+		    }
+
+		    var query = searchInput.value.trim().toLowerCase();
+		    var visibleCount = 0;
+		    activeSuggestionIndex = -1;
+		    suggestionsBox.style.display = '';
+
+		    [].forEach.call(suggestionButtons, function(button) {
+		      var name = button.getAttribute('data-building-name') || '';
+		      var isMatch = query.length > 0 && name.toLowerCase().indexOf(query) !== -1 && visibleCount < 8;
+		      button.style.display = isMatch ? 'block' : 'none';
+		      button.classList.remove('is-active');
+		      if (isMatch) {
+		        visibleCount += 1;
+		      }
+		    });
+
+		    suggestionsBox.classList.toggle('is-visible', visibleCount > 0);
+		  }
+
+		  function getVisibleSuggestions() {
+		    return [].filter.call(suggestionButtons, function(button) {
+		      return button.style.display !== 'none';
+		    });
+		  }
+
+		  function setActiveSuggestion(index) {
+		    var visibleSuggestions = getVisibleSuggestions();
+		    if (!visibleSuggestions.length) {
+		      activeSuggestionIndex = -1;
+		      return;
+		    }
+
+		    activeSuggestionIndex = (index + visibleSuggestions.length) % visibleSuggestions.length;
+		    [].forEach.call(visibleSuggestions, function(button, buttonIndex) {
+		      button.classList.toggle('is-active', buttonIndex === activeSuggestionIndex);
+		    });
+		  }
+
+		  function hideSearchSuggestions() {
+		    if (suggestionsBox) {
+		      suggestionsBox.classList.remove('is-visible');
+		      suggestionsBox.style.display = 'none';
+		    }
+		    activeSuggestionIndex = -1;
+		    [].forEach.call(suggestionButtons, function(button) {
+		      button.classList.remove('is-active');
+		    });
+		  }
+
+		  function chooseSuggestion(button) {
+		    if (!button || !searchInput || !form) {
+		      return;
+		    }
+		    searchInput.value = button.getAttribute('data-building-name') || '';
+		    updateSearchClear();
+		    hideSearchSuggestions();
+		    if (form.requestSubmit) {
+		      form.requestSubmit();
+		    } else {
+		      form.submit();
+		    }
+		  }
+
+		  function cleanPrice(value) {
+		    return (value || '').replace(/[^\d]/g, '');
+		  }
+
+		  function formatPrice(value) {
+		    return cleanPrice(value).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+		  }
+
+		  function clampPrice(value) {
+		    var numberValue = parseInt(cleanPrice(String(value)), 10);
+		    if (isNaN(numberValue)) {
+		      return null;
+		    }
+		    return Math.min(Math.max(numberValue, priceLimitMin), priceLimitMax);
+		  }
+
+		  function updatePriceFill() {
+		    if (!priceRangeMin || !priceRangeMax || !priceRangeFill || priceLimitMax <= priceLimitMin) {
+		      return;
+		    }
+
+		    var minValue = parseInt(priceRangeMin.value, 10);
+		    var maxValue = parseInt(priceRangeMax.value, 10);
+		    var left = ((minValue - priceLimitMin) / (priceLimitMax - priceLimitMin)) * 100;
+		    var right = 100 - ((maxValue - priceLimitMin) / (priceLimitMax - priceLimitMin)) * 100;
+
+		    priceRangeFill.style.left = left + '%';
+		    priceRangeFill.style.right = right + '%';
+		  }
+
+		  function syncPriceFromInputs() {
+		    if (!priceRangeMin || !priceRangeMax || !priceMinInput || !priceMaxInput) {
+		      return;
+		    }
+
+		    var minValue = clampPrice(priceMinInput.value);
+		    var maxValue = clampPrice(priceMaxInput.value);
+
+		    if (minValue === null) {
+		      minValue = priceLimitMin;
+		    }
+		    if (maxValue === null) {
+		      maxValue = priceLimitMax;
+		    }
+		    if (minValue > maxValue) {
+		      minValue = maxValue;
+		    }
+
+		    priceRangeMin.value = minValue;
+		    priceRangeMax.value = maxValue;
+		    updatePriceFill();
+		  }
+
+		  function syncPriceFromRanges(changedRange) {
+		    if (!priceRangeMin || !priceRangeMax || !priceMinInput || !priceMaxInput) {
+		      return;
+		    }
+
+		    var minValue = parseInt(priceRangeMin.value, 10);
+		    var maxValue = parseInt(priceRangeMax.value, 10);
+
+		    if (minValue > maxValue && changedRange === priceRangeMin) {
+		      maxValue = minValue;
+		      priceRangeMax.value = maxValue;
+		    } else if (maxValue < minValue && changedRange === priceRangeMax) {
+		      minValue = maxValue;
+		      priceRangeMin.value = minValue;
+		    }
+
+		    priceMinInput.value = minValue === priceLimitMin ? '' : formatPrice(String(minValue));
+		    priceMaxInput.value = maxValue === priceLimitMax ? '' : formatPrice(String(maxValue));
+		    updatePriceFill();
+		  }
+
+		  if (isReload && form) {
+		    [].forEach.call(form.querySelectorAll('input'), function(input) {
+		      if (input.type !== 'range') {
+		        input.value = '';
+		      }
+		    });
+		  }
+
+		  if (priceRangeMin && priceRangeMax && priceMinInput && priceMaxInput) {
+		    syncPriceFromInputs();
+
+		    priceMinInput.addEventListener('input', function() {
+		      priceMinInput.value = formatPrice(priceMinInput.value);
+		      syncPriceFromInputs();
+		    });
+		    priceMaxInput.addEventListener('input', function() {
+		      priceMaxInput.value = formatPrice(priceMaxInput.value);
+		      syncPriceFromInputs();
+		    });
+		    priceRangeMin.addEventListener('input', function() {
+		      syncPriceFromRanges(priceRangeMin);
+		    });
+		    priceRangeMax.addEventListener('input', function() {
+		      syncPriceFromRanges(priceRangeMax);
+		    });
+		  }
+
+		  if (searchInput && searchClear) {
+		    updateSearchClear();
+		    searchInput.addEventListener('input', function() {
+		      updateSearchClear();
+		      updateSearchSuggestions();
+		    });
+		    searchInput.addEventListener('focus', updateSearchSuggestions);
+		    searchInput.addEventListener('keydown', function(event) {
+		      var visibleSuggestions = getVisibleSuggestions();
+		      if (!visibleSuggestions.length && (event.key === 'ArrowDown' || event.key === 'ArrowUp')) {
+		        updateSearchSuggestions();
+		        visibleSuggestions = getVisibleSuggestions();
+		      }
+
+		      if (event.key === 'ArrowDown' && visibleSuggestions.length) {
+		        event.preventDefault();
+		        setActiveSuggestion(activeSuggestionIndex + 1);
+		      } else if (event.key === 'ArrowUp' && visibleSuggestions.length) {
+		        event.preventDefault();
+		        setActiveSuggestion(activeSuggestionIndex - 1);
+		      } else if (event.key === 'Enter' && activeSuggestionIndex >= 0) {
+		        event.preventDefault();
+		        chooseSuggestion(visibleSuggestions[activeSuggestionIndex]);
+		      } else if (event.key === 'Escape') {
+		        hideSearchSuggestions();
+		      }
+		    });
+		    searchClear.addEventListener('click', function() {
+		      searchInput.value = '';
+		      updateSearchClear();
+		      hideSearchSuggestions();
+		      searchInput.focus();
+		    });
+		  }
+
+		  [].forEach.call(suggestionButtons, function(button) {
+		    button.addEventListener('pointerdown', function(event) {
+		      event.preventDefault();
+		      chooseSuggestion(button);
+		    });
+		  });
+
+		  document.addEventListener('pointerdown', function(event) {
+		    if (!event.target.closest('.search-field')) {
+		      hideSearchSuggestions();
+		    }
+		  });
+
+		  // Обработчик события отправки формы
+		  form.addEventListener('submit', function(event) {
+		    if (priceMinInput) {
+		      priceMinInput.value = cleanPrice(priceMinInput.value);
+		    }
+		    if (priceMaxInput) {
+		      priceMaxInput.value = cleanPrice(priceMaxInput.value);
+		    }
+		    // Получаем текущее значение атрибута action
+		    var action = form.getAttribute('action');
+
+		    // Удаляем символы "+" из ссылки
+		    var modified_action = action.replace(/\+/g, '');
+
+		    // Устанавливаем измененное значение атрибута action
+		    form.setAttribute('action', modified_action);
+		  });
+		});
+	</script>
+
+
+</body>
+</html>

@@ -1,0 +1,15 @@
+.env*
+*.pem
+*.key
+*.sql*
+*.gz
+*.zip
+*.sqlite*
+*.log
+__pycache__/
+*.py[cod]
+media/
+staticfiles/
+venv/
+.venv/
+local_settings.py
